@@ -13,7 +13,7 @@ from py_yt import VideosSearch, Playlist
 
 # Foxy API configuration
 API_URL = "https://api.foxry.in"
-API_KEY = "dm_3sOKQeFjlqhhNg0ajFcdNQZZHPM"
+API_KEY = os.environ.get("FOXY_API_KEY", "").strip()
 
 
 DOWNLOAD_DIR = "downloads"
@@ -147,9 +147,11 @@ async def _download_media(link: str, kind: str, timeout: int) -> str | None:
                 if not isinstance(data, dict):
                     return None
 
-                result_link = data.get("link")
-                if isinstance(result_link, str) and result_link.startswith(("https://", "http://")):
-                    return result_link
+                stream_path = data.get("stream_path")
+                if isinstance(stream_path, str) and stream_path.startswith("/api/music/stream/"):
+                    # This is a short-lived Foxy API stream backed by Telegram chunks,
+                    # not the t.me post URL. PyTgCalls reads it as a media source.
+                    return f"{API_URL}{stream_path}"
 
                 return None
 
