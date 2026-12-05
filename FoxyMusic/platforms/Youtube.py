@@ -13,7 +13,7 @@ from py_yt import VideosSearch, Playlist
 
 # Foxy API configuration
 API_URL = "https://api.foxry.in"
-API_KEY = os.environ.get("FOXY_API_KEY", "").strip()
+API_KEY = "dm_3sOKQeFjlqhhNg0ajFcdNQZZHPM"
 
 
 DOWNLOAD_DIR = "downloads"
